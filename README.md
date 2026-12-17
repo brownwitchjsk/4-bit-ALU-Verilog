@@ -163,7 +163,7 @@ File: testbench/tb_alu_exhaustive.sv
 |   └── tb_alu_exhaustive.sv    
 │
 └── simulation/
-    └── simulation_result.png
+    └── waveform.png
 ```
 
 ## Learning Outcomes
