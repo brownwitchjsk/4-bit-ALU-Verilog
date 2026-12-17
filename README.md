@@ -93,18 +93,29 @@ Two versions of the ALU design are included:
 
 ## Verification
 
-The final ALU design was tested using a self-checking Verilog testbench.
+The ALU was verified through three stages of testbench development.
 
 ### Verification Approach
+
+### Stage 1: Basic Simulation
+
+A basic testbench was developed to:
+1. Apply manually selected input combinations.
+2. Test all eight ALU operations.
+3. Observe output changes using $monitor.
+4. Generate waveform data using $dumpfile and $dumpvars.
+
+File: testbench/tb_alu_basic.sv
+
+
+### Stage 2:  Exhaustive Verification
 
 1. Applied input combinations to the ALU.
 2. Calculated expected results independently using a reference model.
 3. Compared actual outputs with expected outputs.
 4. Recorded PASS or FAIL results.
 5. Used nested `for` loops to test every possible combination.
-
-### Exhaustive Verification
-
+   
 Since the ALU has:
 - 8 possible operations
 - 16 possible values of A
@@ -127,6 +138,8 @@ The total number of possible input combinations is:
 
 All 2,048 input combinations passed the verification test.
 
+File: testbench/tb_alu_exhaustive.sv
+
 ## Tools Used
 
 - **Language:** Verilog HDL / SystemVerilog (testbench)
@@ -142,11 +155,12 @@ All 2,048 input combinations passed the verification test.
 ├── README.md
 │
 ├── rtl/
-│   ├── alu_initial.v
-│   └── alu.v
+│   ├── alu.sv
+│   
 │
 ├── testbench/
-│   └── tb_alu.sv
+│   └── tb_alu_basic.sv
+|   └── tb_alu_exhaustive.sv    
 │
 └── simulation/
     └── simulation_result.png
